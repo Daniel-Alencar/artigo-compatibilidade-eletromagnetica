@@ -1,7 +1,7 @@
 # Roteiro de apresentação — 10 minutos
 
 **Interferência eletromagnética em sistemas de ressonância magnética** · IE321 · 14 slides
-**Daniel** apresenta os slides 1 a 7 · **Rafael** apresenta os slides 8 a 14
+**Daniel** apresenta os slides 1 a 5 e 12 a 14 · **Rafael** apresenta os slides 6 a 11
 
 ---
 
@@ -10,7 +10,6 @@
 - O texto entre aspas é a **fala**, escrita por extenso. Não decore: leia duas ou três vezes para fixar a ordem das ideias e fale com as suas palavras. O que precisa sair igual são os **números**.
 - O texto **[entre colchetes]** não se fala: é o que fazer enquanto fala — apontar uma equação, uma linha da tabela, um painel da figura.
 - **Nenhuma equação é lida símbolo por símbolo.** Em toda a apresentação, a fala diz o que a equação faz e o dedo aponta o termo que importa.
-- **Se travar:** cada slide tem uma linha *Se travar* ao final. É a única frase que não pode faltar naquele slide. Diga-a e avance.
 - Os tempos são alvos. **Façam um ensaio cronometrado**: fala técnica rende menos palavras por minuto do que conversa normal, e é comum estourar nos slides 6, 7 e 10.
 
 ---
@@ -24,26 +23,27 @@
 | 3 | Daniel | As cinco fontes | 1:25 | 35 s |
 | 4 | Daniel | Da interferência ao artefato | 2:00 | 50 s |
 | 5 | Daniel | Impacto clínico | 2:50 | 20 s |
-| 6 | Daniel | Schelkunoff | 3:10 | 60 s |
-| 7 | Daniel | Material ou aberturas | 4:10 | 60 s |
-| **—** | **→** | **passagem de apresentador** | **5:10** | — |
+| **—** | **→** | **passagem: Daniel → Rafael** | **3:10** | — |
+| 6 | Rafael | Schelkunoff | 3:10 | 60 s |
+| 7 | Rafael | Material ou aberturas | 4:10 | 60 s |
 | 8 | Rafael | Guia de onda abaixo do corte | 5:10 | 55 s |
 | 9 | Rafael | Captação e ruído térmico | 6:05 | 40 s |
 | 10 | Rafael | Ganho de processamento | 6:45 | 50 s |
 | 11 | Rafael | Expressão geral e banda larga | 7:35 | 50 s |
-| 12 | Rafael | Mitigação passiva e ativa | 8:25 | 40 s |
-| 13 | Rafael | Métodos lineares e CNN | 9:05 | 40 s |
-| 14 | Rafael | Conclusões | 9:45 | 15 s |
+| **—** | **→** | **passagem: Rafael → Daniel** | **8:25** | — |
+| 12 | Daniel | Mitigação passiva e ativa | 8:25 | 40 s |
+| 13 | Daniel | Métodos lineares e CNN | 9:05 | 40 s |
+| 14 | Daniel | Conclusões | 9:45 | 15 s |
 
-**Daniel marca o relógio em 5:10.** Se ainda estiver no slide 6, corte pelo *Plano B*.
+São duas passagens: **Daniel nos slides 1 a 5** (3:10 no total), **Rafael nos slides 6 a 11** (5:15) e o **Daniel volta nos slides 12 a 14** (1:35).
+
+**Daniel marca o relógio em 3:10**, na passagem. **Rafael marca em 8:25**, na devolução. Quem estiver atrasado no seu marco corta do *seu* trecho pelo *Plano B* — não do trecho do outro.
 
 ---
 
 ## Slide 1 — Título · 15 s
 
 > **DANIEL:** "Boa tarde. Eu sou o Daniel, este é o Rafael, e o nosso tema é interferência eletromagnética em ressonância magnética. A nossa ideia é destacar como uma interferência eletromagnética aparece na imagem, quais são as possíveis fontes dessa interferência e estratégias para mitigar esse problema."
-
-*Se travar:* diga o título e avance.
 
 ---
 
@@ -55,17 +55,16 @@ São duas partes e elas não se misturam: primeiro **como a imagem se forma**, d
 
 Nada do que vem aqui está escrito no slide. É fala pura, dita de corrido.
 
-> **DANIEL:** "Antes, devemos entender como a imagem por ressonância magnética é formada. Basicamente, o paciente entra num campo magnético estático forte, que alinha a magnetização nuclear do hidrogênio do seu corpo. Um pulso de radiofrequência é emitido em uma dada frequência de que tira essa magnetização do alinhamento. Quando o pulso termina, a os prótons de hidrogêncio voltam precessando, e essa precessão induz uma tensão na bobina receptora, por lei de Faraday. **Essa tensão induzida é o sinal da imagem.** E ela é da ordem de microvolts."
+> **DANIEL:** "Antes, devemos entender como a imagem por ressonância magnética é formada. Basicamente, o paciente entra num campo magnético estático forte, que alinha a magnetização nuclear do hidrogênio do seu corpo. Um pulso de radiofrequência é emitido numa frequência determinada, e esse pulso tira a magnetização do alinhamento. Quando o pulso termina, os prótons de hidrogênio voltam precessando, e essa precessão induz uma tensão na bobina receptora, por lei de Faraday. **Essa tensão induzida é o sinal da imagem.** E ela é da ordem de microvolts."
 
 ### Parte B — por que é uma vítima · 45 s
 
-> **DANIEL:** "Ou seja, a bobina receptora é, para efeito de engenharia, uma antena ressonante de altíssima sensibilidade. Do ponto de vista de CEM, isso diz que qualquer campo que chegue nessa faixa é digitalizado junto com o sinal de ressonância e reaparece na imagem como um artefato de zíper, com linhas brilhantes paralelas. Em geral, para proteger a ressonância magnética, uma proteção chamada "RF shielding" (um tipo de gaiola de Faraday) é colocada em volta da sala onde o aparelho de ressonância está inserido. Só que essa proteção é muito volumosa, e não adequados para equipamentos de MRI de campo ultrabaixo (em torno de 0.1 T), que são menores e têm intenção de serem portáteis também."
+> **DANIEL:** "Ou seja, a bobina receptora é, para efeito de engenharia, uma antena ressonante de altíssima sensibilidade. Do ponto de vista de CEM, isso diz que qualquer campo que chegue nessa faixa é digitalizado junto com o sinal de ressonância e reaparece na imagem como um artefato de zíper, com linhas brilhantes paralelas. Em geral, para proteger a ressonância magnética, uma proteção chamada "RF shielding" (um tipo de gaiola de Faraday) é colocada em volta da sala onde o aparelho de ressonância está inserido. Só que essa proteção é muito volumosa, e não é adequada para equipamentos de MRI de campo ultrabaixo (em torno de 0,1 T), que são menores e têm intenção de serem portáteis também."
 >
 > **[aponte a primeira equação]** A frequência de RF que mencionei, é chamada "frequência de Larmor" e é proporcional ao campo magnético em volta. É ela que diz **onde**, no espectro, cada equipamento é vulnerável.
 >
 > **[aponte a tabela]** Em 1,5 e 3 T, o comprimento de onda é de poucos metros. E em 0,055 T, são 129 metros, maior que a instalação inteira."
 
-*Se travar:* "o sinal da imagem é uma tensão de microvolts numa antena sintonizada, e o campo do equipamento decide qual é o problema de blindagem."
 ---
 
 ## Slide 3 — As cinco fontes · 35 s
@@ -73,8 +72,6 @@ Nada do que vem aqui está escrito no slide. É fala pura, dita de corrido.
 > **DANIEL:** "Com base na frequência de ressonância e no comprimento de onda do pulso de RF, podemos ter interferências de um tipo ou de outro. Por exemplo, para alto campo, temos comprimentos de onda menores e assim, mesmo a sala estando protegida pelo "RF shielding", algumas falhas na blindagem (como nas descontinuidades entre a parede e a porta da sala, que podem ser mais ou menos do tamanho do comprimento de onda de ~2m), podem fazer com que sinais externos a sala prejudiquem a imagem da ressonância magnética. Em outros casos, quando cabos elétricos ou cabos de rede passam por dentro de guias de onda (o que não era para acontecer), os cabos se tornam uma antena que capta RF fora da sala e a reirradia dentro dela. Um exemplo relatado na pesquisa mostrava que o simples fato do cabo de uma luminária estar ligado a uma tomada externa, isto causava artefato na imagem (mesmo com a luminária desligada). Além disso, equipamentos ligados à tomada interna da sala e eletrônica do próprio equipamento de ressonância podem causar interferência.
 >
 > **[aponte a última linha do slide]** Então, para algum destes casos, simplesmente o "RF shielding" não é suficiente para eliminar interferência, sendo necessário utilizar outras estratégias para mitigar isso."
-
-*Se travar:* "a gaiola só trata o acoplamento com o exterior — as situações 4 e 5 exigem outra estratégia."
 
 ---
 
@@ -90,17 +87,17 @@ Nada do que vem aqui está escrito no slide. É fala pura, dita de corrido.
 >
 > **[aponte a figura]** E esta é a luminária do caso que eu citei. Onde o cabo passava pelo guia de onda, e o artefato persistia com ela desligada."
 
-*Se travar:* "cada frequência de interferência vira uma coluna da imagem."
-
 ---
 
 ## Slide 5 — Impacto clínico · 20 s
 
 Slide de passagem. Não pare nele.
 
-> **DANIEL:** "Reconhecer esse padrão de interferência é importante porque está diretamente relacionado ao sucesso do exame ou não. A imagem pode ter um risco de falso-positivo, pode encobrir um tecido, e dar falso-negativo, e mais a perda de SNR. De acordo com a pesquisa, o critério prático para distinguir o zíper dos artefatos (que são causados por interferência) é a **persistência** da mesma linha/coluna de ruído em todas as imagens de ressonância tiradas em sequência."
+> **DANIEL:** "Reconhecer esse padrão de interferência é importante porque está diretamente relacionado ao sucesso do exame ou não. A imagem pode ter um risco de falso-positivo, pode encobrir um tecido, e dar falso-negativo, e mais a perda de SNR. De acordo com a pesquisa, o critério prático para distinguir o zíper de outros artefatos de imagem é a **persistência** da mesma linha ou coluna de ruído em todas as imagens de ressonância tiradas em sequência."
 
-*Se travar:* "o que distingue o zíper é aparecer em toda a série."
+### Passagem — Daniel → Rafael
+
+> **DANIEL:** "Até aqui, o que a literatura relata. Agora o Rafael mostra o cálculo que a gente refez, para entender por que a sala blinda — e por que, mesmo assim, ela falha."
 
 ---
 
@@ -108,7 +105,7 @@ Slide de passagem. Não pare nele.
 
 Mude o tom aqui: acabou a revisão, começa a fundamentação de vocês.
 
-> **RAFAEL:** "Agora, por que a sala funciona. Nós refizemos esse cálculo pelo modelo de Schelkunoff.
+> **RAFAEL:** "Obrigado. Agora, por que a sala funciona. Nós refizemos esse cálculo pelo modelo de Schelkunoff.
 >
 > A eficiência de blindagem é a soma de três parcelas: absorção, reflexão e um termo de múltiplas reflexões.
 >
@@ -117,8 +114,6 @@ Mude o tom aqui: acabou a revisão, começa a fundamentação de vocês.
 > **[aponte R]** A reflexão depende do descasamento entre a impedância de onda e a do metal. E aqui o tipo de fonte importa: para fonte magnética próxima, a impedância de onda é baixa, e a reflexão cai quando a frequência cai.
 >
 > **[aponte o diagrama]** Este diagrama é o nosso cálculo: uma onda de 63,9 megahertz, numa folha de cobre de **um décimo de milímetro**, perde 96 dB só na primeira interface, mais 105 dB atravessando, e recupera 6 dB na saída. Total de 195 dB."
-
-*Se travar:* "o metal, sozinho, dá uma folga enorme sobre os 100 dB especificados."
 
 ---
 
@@ -136,19 +131,15 @@ O slide mais importante da primeira metade. É aqui que o cálculo de vocês vir
 >
 > **[aponte a última linha da tabela]** Lendo ao contrário: em 0,055 tesla seriam precisos 0,21 milímetro de cobre para 100 dB; em 3 tesla, 16 micrometros. Em campo ultrabaixo o material volta a pesar.
 >
-> Ou seja: em alto campo, a sala falha nas frestas, não no metal. É por isso que a porta é, empiricamente, o ponto de falha mais comum."
-
-*Se travar:* "em alto campo a sala falha nas frestas, não no metal."
-
-### Passagem
-
-> **RAFAEL:** "E existe uma abertura que é feita **de propósito** na parede. O Rafael continua daqui."
+> Ou seja: em alto campo, a sala falha nas frestas, não no metal. É por isso que a porta é, empiricamente, o ponto de falha mais comum.
+>
+> E, além das frestas que ninguém quer, existe uma abertura que é feita **de propósito** na parede — é o próximo slide."
 
 ---
 
 ## Slide 8 — Guia de onda abaixo do corte · 55 s
 
-> **RAFAEL:** "Obrigado. Essa abertura é o guia de onda.
+> **RAFAEL:** "Essa abertura é o guia de onda.
 >
 > A sala precisa de passagens: gases medicinais, soro, contraste, fibra óptica. A solução é um duto metálico operando **abaixo da frequência de corte**.
 >
@@ -159,8 +150,6 @@ O slide mais importante da primeira metade. É aqui que o cálculo de vocês vir
 > **[aponte a curva laranja]** Agora, basta introduzir um condutor e passa a existir modo TEM, que tem corte **zero** — ele propaga em qualquer frequência, inclusive em corrente contínua.
 >
 > Então um cabo dentro do guia não enfraquece a blindagem: ele **anula**. É o mecanismo exato do caso da luminária que o Daniel mostrou."
-
-*Se travar:* "com um cabo dentro, surge o modo TEM, que não tem corte — e a atenuação do guia desaparece."
 
 ---
 
@@ -176,8 +165,6 @@ Slide instrumental: ele monta a expressão do slide 11. Não se alongue.
 >
 > A razão entre as duas é a relação interferência-ruído **por amostra**. Guardem esse nome, porque é o que muda no próximo slide."
 
-*Se travar:* "a interferência não compete com o sinal: ela compete com o ruído térmico."
-
 ---
 
 ## Slide 10 — Ganho de processamento · 50 s
@@ -189,8 +176,6 @@ Slide instrumental: ele monta a expressão do slide 11. Não se alongue.
 > **[painel a]** Aqui a interferência está **24 dB abaixo do ruído em cada amostra**, e já produz uma linha visível. **[painel c]** Aqui está só 4 dB abaixo do ruído, e a linha é gritante.
 >
 > **[painel d]** E este último tem a **mesma potência** do anterior, só que espalhada pela banda. Nenhuma linha: o ruído apenas subiu 1,5 dB."
-
-*Se travar:* "o que importa não é quanta potência a interferência tem, é como ela se distribui no espectro."
 
 ---
 
@@ -204,55 +189,60 @@ Slide instrumental: ele monta a expressão do slide 11. Não se alongue.
 >
 > E como a SNR cresce com a raiz do número de médias, recuperar a imagem exigiria **3,8 vezes o tempo de exame** — sem que aparecesse uma única linha na imagem."
 
-*Se travar:* "uma interferência que não deixa marca nenhuma pode quase quadruplicar o tempo de exame."
+### Passagem — Rafael → Daniel
+
+> **RAFAEL:** "É com isso que eu fecho a parte teórica. O Daniel mostra agora o que se faz, na prática, contra essa interferência."
 
 ---
 
 ## Slide 12 — Mitigação passiva e ativa · 40 s
 
-> **DANIEL:** Na prática clínica, a interferência é controlada por meio da blindagem e filtragem e da identificação da fonte. 
-
-> A blindagem e filtragem: se referem ao RF shielding e a filtragem de tomadas.
-
-> A triagem da fonte: se refere a uma sequência de passos para identificar a fonte de ruído que causou o artefato em uma imagem: 
-> (i) confirmar que se trata de interferência de RF, por exemplo trocando as direções de codificação; (ii) verificar se a porta está fechada; (iii) retirar cabos do guia de onda; (iv) desconectar equipamentos das tomadas da sala; (v) repetir o exame em um simulador; e (vi) só então acionar o fabricante ou a empresa de blindagem.
-
-> Só que tudo isso, de acordo com o que vimos, pode não ser eficiente. Por causa disso, existem os métodos de mitigação ativa. Ao invés de bloquear a interferência, esses métodos medem-a e subtraem-a.
-
-> **[aponte a figura]** Uma alternativa, por exemplo, é colocar bobinas sensoras ao redor do equipamento (que captam apenas a interferência). Conhecendo a relação de interferência com a bobina receptora também, é possível substrair os dados de interferência antes de formar a imagem.
-
-*Se travar:* "se não dá para bloquear, mede-se e subtrai-se."
+> **DANIEL:** "Obrigado. Na prática clínica, a interferência é controlada por meio da blindagem e filtragem e da identificação da fonte.
+>
+> A blindagem e a filtragem se referem ao RF shielding e à filtragem das tomadas.
+>
+> A triagem da fonte é uma sequência de passos para identificar a fonte de ruído que causou o artefato em uma imagem: (i) confirmar que se trata de interferência de RF, por exemplo trocando as direções de codificação; (ii) verificar se a porta está fechada; (iii) retirar cabos do guia de onda; (iv) desconectar equipamentos das tomadas da sala; (v) repetir o exame em um simulador; e (vi) só então acionar o fabricante ou a empresa de blindagem.
+>
+> Só que tudo isso, de acordo com o que vimos, pode não ser suficiente. Por causa disso, existem os métodos de mitigação ativa: em vez de bloquear a interferência, esses métodos medem-na e subtraem-na.
+>
+> **[aponte a figura]** Uma alternativa, por exemplo, é colocar bobinas sensoras ao redor do equipamento, que captam apenas a interferência. Conhecendo também a relação entre essas sensoras e a bobina receptora, é possível subtrair os dados de interferência antes de formar a imagem."
 
 ---
 
 ## Slide 13 — Métodos lineares e CNN · 40 s
 
-> **DANIEL:** "Os métodos lineares estimam uma relação **linear** entre sensoras e receptora por ajuste matemático (seja no domínio da frequência ou no domínio do tempo). Elas reduzem a interferência, mas ainda tem os seus defeitos.
-
-> Outro método consiste em utilizar aprendizado profundo. A proposta pesquisada diz que a cada repetição da sequência de pulso de RF, uma janela **sem excitação de RF** é aberta. Nessa janela, a bobina receptora grava só interferência, e a rede aprende a relação de interferência durante o próprio exame. E assim a rede neural aprende o padrão de **interferência**, e pode subtraí-lo da imagem real, sem comprometer a imagem.
-
+> **DANIEL:** "Os métodos lineares estimam uma relação **linear** entre as sensoras e a receptora, por ajuste matemático, seja no domínio da frequência ou no domínio do tempo. Eles reduzem a interferência, mas ainda têm os seus defeitos.
+>
+> Outro método consiste em utilizar aprendizado profundo. A proposta pesquisada diz que, a cada repetição da sequência de pulso de RF, uma janela **sem excitação de RF** é aberta. Nessa janela, a bobina receptora grava só interferência, e a rede aprende essa relação durante o próprio exame. Assim a rede neural aprende o padrão de **interferência** e pode subtraí-lo dos dados, sem comprometer a imagem.
+>
 > De acordo com os autores desta pesquisa, nos testes, o ruído caiu de 1,44 para 0,58 **sem nenhuma blindagem**. Praticamente o mesmo valor que seria obtido com uma gaiola de Faraday completa. E funcionou também em 1,5 tesla com a porta da sala aberta."
-
-*Se travar:* "sem gaiola nenhuma, chegou ao mesmo ruído da gaiola completa."
 
 ---
 
 ## Slide 14 — Conclusões · 15 s
 
-Não leia os oito itens do slide. Duas frases e pare.
+Não leia os marcadores do slide. Duas frases e pare.
 
-> **DANIEL:**
+> **DANIEL:** "Fechando: o problema não está no metal da sala — está nas frestas, nos cabos que atravessam o guia de onda e nas fontes que ficam dentro dela, e é por isso que uma sala conforme ainda produz artefato. O caminho não é blindar mais, é medir a interferência e subtraí-la. Obrigado."
 
 ---
 
 ## Plano B (se estourar o tempo)
 
-Corte nesta ordem:
+Cada um corta do seu próprio trecho, nesta ordem.
 
-1. **Slide 2, Parte A** (Daniel) → a frase única indicada no slide. Economiza 20 s.
-2. **Slide 5** (Daniel) → "o impacto clínico vai de falso-positivo a exame cancelado; o critério de distinção é a persistência na série." Economiza 10 s.
-3. **Slide 9** (Rafael) → "a bobina capta pela lei de Faraday e compete com o ruído térmico; a razão entre os dois é a interferência-ruído por amostra." Economiza 25 s.
-4. **Slide 3** (Daniel) → cite só as linhas 4 e 5, que são as que motivam o resto. Economiza 15 s.
+**Daniel — slides 1 a 5 e 12 a 14**
+
+1. **Slide 2, Parte A** → resuma em uma frase: "o sinal da imagem é uma tensão de microvolts numa antena sintonizada, e o campo do equipamento decide qual é o problema de blindagem." Economiza 20 s.
+2. **Slide 5** → "o impacto clínico vai de falso-positivo a exame cancelado; o critério de distinção é a persistência na série." Economiza 10 s.
+3. **Slide 3** → cite só as duas últimas fontes, que são as que motivam o resto. Economiza 15 s.
+4. **Slide 12** → não enumere os seis passos da triagem: "existe uma sequência de triagem, que vai de trocar a direção de codificação até acionar a empresa de blindagem." Economiza 15 s.
+
+**Rafael — slides 6 a 11**
+
+1. **Slide 9** → "a bobina capta pela lei de Faraday e compete com o ruído térmico; a razão entre os dois é a interferência-ruído por amostra." Economiza 25 s.
+2. **Slide 6** → não abra as três parcelas do diagrama: dê o total de 195 dB e siga. Economiza 15 s.
+3. **Slide 8** → corte a lista de passagens (gases, soro, contraste) e vá direto ao duto abaixo do corte. Economiza 10 s.
 
 **Nunca cortem os slides 7, 10 e 11:** são a contribuição própria do trabalho.
 
@@ -262,10 +252,10 @@ Corte nesta ordem:
 
 Responde quem apresentou o slide. Se a pergunta cruzar as duas metades, quem apresentou começa e o outro complementa.
 
-**DANIEL — "Por que a blindagem magnética piora em baixa frequência?"**
+**RAFAEL — "Por que a blindagem magnética piora em baixa frequência?"**
 > "Porque as duas parcelas caem juntas. A absorção cai porque a profundidade de penetração cresce. E a reflexão depende do descasamento entre a impedância de onda e a do metal: para fonte magnética próxima, a impedância de onda é proporcional à frequência e a do metal à raiz da frequência, então a reflexão cai com a raiz de f."
 
-**DANIEL — "Por que a porta é o ponto fraco, e não a parede?"**
+**RAFAEL — "Por que a porta é o ponto fraco, e não a parede?"**
 > "Porque a parede é contínua e a porta não. O vão em volta da folha tem comprimento da ordem de metros, que é justamente meio comprimento de onda em 1,5 tesla. A fresta fica com o tamanho certo para ressoar, e é por isso que ela leva contatos de cobre em todo o perímetro."
 
 **DANIEL — "Por que isso nasceu em campo ultrabaixo e não em alto campo?"**
@@ -283,5 +273,5 @@ Responde quem apresentou o slide. Se a pergunta cruzar as duas metades, quem apr
 **RAFAEL — "De onde vêm os 3,8 vezes o tempo de exame?"**
 > "A perda de 5,8 dB, invertida, dá uma razão de potência de 3,8 entre o ruído com e sem a interferência. Como a SNR cresce com a raiz do número de médias, para recuperar a SNR original é preciso multiplicar o número de médias — e com ele o tempo — por 3,8."
 
-**RAFAEL — "A rede neural pode criar estrutura falsa na imagem?"**
+**DANIEL — "A rede neural pode criar estrutura falsa na imagem?"**
 > "Não, porque ela não gera imagem. Ela prevê o sinal de interferência nos dados brutos, e esse sinal é subtraído antes da reconstrução. A anatomia nunca passa pela rede."
