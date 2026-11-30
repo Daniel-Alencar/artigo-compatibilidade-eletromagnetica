@@ -310,19 +310,12 @@ que vale 1,76\,GHz para $d = 10$\,cm, muito acima de qualquer frequência de Lar
 A_{\mathrm{g}} = 8{,}686\,\alpha L \approx 8{,}686\,\frac{3{,}682}{d}\,L \approx 32\,\frac{L}{d}\ \mathrm{dB}
 \label{eq:guia}
 \end{equation}
-para o tubo circular, ou $8{,}686\,\pi L/a \approx 27{,}3\,L/a$ para o retangular \citep{ott2009}. Cada diâmetro de comprimento acrescenta cerca de 32\,dB (3,2\,dB/cm para $d = 10$\,cm; Figura~\ref{fig:duto}), em toda a faixa de MRI. O diâmetro fixa o corte, e o comprimento, a atenuação. O acoplamento do campo externo ao modo evanescente nas bocas do tubo acrescenta atenuação, de modo que a Equação~\eqref{eq:guia} é conservadora. Um dielétrico de permissividade relativa $\varepsilon_r$ preenchendo o tubo não altera $k_c$, mas aumenta $k$ por $\sqrt{\varepsilon_r}$, reduzindo $f_c$ na mesma proporção.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figuras/fig_guia.png}
-\caption{Guia de onda circular de penetração ($d = 10$\,cm, $L = 20$\,cm, valores de exemplo) em 63,9\,MHz, calculado pela Equação~\eqref{eq:guia}. Sem condutor, o modo TE$_{11}$ é evanescente e o campo decai 3,2\,dB/cm; com um cabo atravessando o guia, o modo TEM não sofre corte e, desprezadas as perdas, o campo atravessa a parede sem atenuação. Fonte: elaborada pelos autores.}
-\label{fig:duto}
-\end{figure}
+para o tubo circular, ou $8{,}686\,\pi L/a \approx 27{,}3\,L/a$ para o retangular \citep{ott2009}. Cada diâmetro de comprimento acrescenta cerca de 32\,dB (3,2\,dB/cm para $d = 10$\,cm), em toda a faixa de MRI. O diâmetro fixa o corte, e o comprimento, a atenuação. O acoplamento do campo externo ao modo evanescente nas bocas do tubo acrescenta atenuação, de modo que a Equação~\eqref{eq:guia} é conservadora. Um dielétrico de permissividade relativa $\varepsilon_r$ preenchendo o tubo não altera $k_c$, mas aumenta $k$ por $\sqrt{\varepsilon_r}$, reduzindo $f_c$ na mesma proporção.
 
 \subsection{O condutor que atravessa o guia de onda}
 \label{subsec:condutor}
 
-O modo transversal eletromagnético (TEM, $E_z = H_z = 0$) exige, pela Equação~\eqref{eq:helmholtz}, $k_c = 0$, e seu campo elétrico é o gradiente de um potencial $\Phi$ que satisfaz a equação de Laplace na seção do tubo. Em um tubo oco, a parede é um único condutor, sobre o qual $\Phi$ é constante; pela unicidade da solução, $\Phi$ é constante em todo o interior e o campo é nulo: não existe modo TEM \citep{pozar2012}. Basta introduzir um condutor no tubo para que isso mude. Com dois condutores, o cabo e a parede do guia, $\Phi$ pode assumir valores diferentes em cada um, e o modo TEM passa a existir, com $k_c = 0$ e, portanto, $\gamma = jk$: ele se propaga em qualquer frequência, inclusive em corrente contínua. O guia torna-se uma linha coaxial, e a atenuação da Equação~\eqref{eq:guia} desaparece (Figura~\ref{fig:duto}).
+O modo transversal eletromagnético (TEM, $E_z = H_z = 0$) exige, pela Equação~\eqref{eq:helmholtz}, $k_c = 0$, e seu campo elétrico é o gradiente de um potencial $\Phi$ que satisfaz a equação de Laplace na seção do tubo. Em um tubo oco, a parede é um único condutor, sobre o qual $\Phi$ é constante; pela unicidade da solução, $\Phi$ é constante em todo o interior e o campo é nulo: não existe modo TEM \citep{pozar2012}. Basta introduzir um condutor no tubo para que isso mude. Com dois condutores, o cabo e a parede do guia, $\Phi$ pode assumir valores diferentes em cada um, e o modo TEM passa a existir, com $k_c = 0$ e, portanto, $\gamma = jk$: ele se propaga em qualquer frequência, inclusive em corrente contínua. O guia torna-se uma linha coaxial, e a atenuação da Equação~\eqref{eq:guia} desaparece.
 
 O mecanismo tem três estágios. Fora da sala, o trecho externo do cabo funciona como antena receptora, e o campo incidente induz nele uma corrente de modo comum, que percorre todos os seus condutores no mesmo sentido em relação à parede. Essa corrente atravessa a parede pela linha coaxial formada com o guia. Dentro da sala, o trecho interno a reirradia. É o mecanismo do caso da Subseção~\ref{subsec:waveguide} (Figura~\ref{fig:luminaria}): o artefato persistia com a luminária desligada porque a via de acoplamento era o próprio condutor. Fibras ópticas e tubos não condutores não introduzem o segundo condutor e, portanto, não criam modo TEM.
 
